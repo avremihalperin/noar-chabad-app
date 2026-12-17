@@ -29,4 +29,15 @@ describe("resolveParentInviteAppOrigin", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://example.vercel.app/");
     expect(resolveParentInviteAppOrigin()).toBe("https://example.vercel.app");
   });
+
+  it("uses VERCEL_URL on Preview even when APP_URL points at production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "noar-chabad-app-git-medical-pilot-parent-form-xxxx.vercel.app");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://noar-chabad-app.vercel.app");
+    expect(resolveParentInviteAppOrigin()).toBe(
+      "https://noar-chabad-app-git-medical-pilot-parent-form-xxxx.vercel.app",
+    );
+  });
 });
+
