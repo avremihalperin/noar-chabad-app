@@ -1498,8 +1498,8 @@ export function YouthFileView({ initialFile }: { initialFile: MedicalYouthFile }
                       {cond.is_active === false ? (
                         <Button
                           type="button"
-                          size="sm"
                           variant="secondary"
+                          className="px-3 py-2 text-sm"
                           disabled={activeStatusSavingId === cond.id}
                           onClick={() => void setConditionActiveStatus(cond, true)}
                         >
@@ -1508,8 +1508,8 @@ export function YouthFileView({ initialFile }: { initialFile: MedicalYouthFile }
                       ) : (
                         <Button
                           type="button"
-                          size="sm"
                           variant="secondary"
+                          className="px-3 py-2 text-sm"
                           disabled={activeStatusSavingId === cond.id}
                           onClick={() => void setConditionActiveStatus(cond, false)}
                         >
